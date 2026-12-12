@@ -34,10 +34,13 @@ pytestmark = pytest.mark.cpu_only
 
 @pytest.fixture(autouse=True)
 def clean_router_replay_registry():
-    """Isolate the process-global RouterReplay registry around each test."""
+    """Isolate the process-global RouterReplay registry and the compiled expert kernels' recompile
+    budget around each test, so the outcome does not depend on which tests ran before in the process."""
     RouterReplay.clear_registry()
+    torch.compiler.reset()
     yield
     RouterReplay.clear_registry()
+    torch.compiler.reset()
 
 
 def _gate_config() -> DeepseekV4Config:

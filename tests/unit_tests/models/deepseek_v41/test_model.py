@@ -145,6 +145,7 @@ def test_routing_replay_registers_only_the_installed_vision_gates() -> None:
             torch.testing.assert_close(model(inputs).logits, reference, rtol=0, atol=0)
     finally:
         RouterReplay.clear_registry()
+        torch.compiler.reset()
 
 
 def test_fake_balanced_gate_is_honored() -> None:

@@ -455,9 +455,7 @@ class DeepseekV4HashGate(nn.Module):
         self._pending_input_ids: torch.Tensor | None = None
         # Rollout Routing Replay (R3): one handle per MoE layer, as for the generic Gate,
         # so replay tensors line up with the layers and the score fallback can be replayed.
-        self.router_replay: RouterReplay | None = (
-            RouterReplay() if getattr(moe_config, "enable_routing_replay", False) else None
-        )
+        self.router_replay: RouterReplay | None = RouterReplay() if moe_config.enable_routing_replay else None
 
     def set_input_ids(self, input_ids: torch.Tensor | None) -> None:
         """Stash the current batch's input_ids for the next ``forward`` call."""
